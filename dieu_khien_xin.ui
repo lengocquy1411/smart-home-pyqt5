@@ -1,0 +1,989 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1240</width>
+    <height>720</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Smart Home Dashboard - Điều khiển 3 thiết bị</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget#Root {
+    background-color: #EEF2F6;
+    font-family: 'Segoe UI';
+}
+QFrame#Card, QFrame#HeaderBar, QFrame#lamp_card, QFrame#fan_card, QFrame#ac_card, QFrame#scenes_card, QFrame#log_card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+}
+QFrame#HeaderBar {
+    border-radius: 16px;
+}
+QLabel#CardTitle, QLabel#lamp_title, QLabel#fan_title, QLabel#ac_title {
+    color: #0F172A;
+    font-size: 18px;
+    font-weight: bold;
+}
+QLabel#SectionTitle, QLabel#scenes_title, QLabel#log_title {
+    color: #0F172A;
+    font-size: 14px;
+    font-weight: bold;
+}
+QLabel#SubText, QLabel#lamp_sub, QLabel#fan_sub {
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 600;
+}
+QLabel#ValueText, QLabel#lamp_val, QLabel#fan_val {
+    color: #0F172A;
+    font-size: 13px;
+    font-weight: bold;
+}
+QPushButton#SceneBtn, QPushButton#b_guest, QPushButton#b_nap, QPushButton#b_sleep, QPushButton#b_away {
+    border-radius: 12px;
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 1px solid #E2E8F0;
+    background-color: #F8FAFC;
+    color: #1E293B;
+}
+QPushButton#SceneBtn:hover, QPushButton#b_guest:hover, QPushButton#b_nap:hover, QPushButton#b_sleep:hover, QPushButton#b_away:hover {
+    background-color: #E0F2FE;
+    border-color: #38BDF8;
+    color: #0369A1;
+}
+QPushButton#minus_btn, QPushButton#plus_btn {
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #F1F5F9;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    min-width: 44px;
+    min-height: 38px;
+}
+QListWidget#log_list {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 6px;
+    font-size: 12px;
+    color: #334155;
+}</string>
+  </property>
+  <widget class="QWidget" name="Root">
+   <layout class="QVBoxLayout" name="main_layout" stretch="0,5,2">
+    <property name="spacing">
+     <number>16</number>
+    </property>
+    <property name="leftMargin">
+     <number>24</number>
+    </property>
+    <property name="topMargin">
+     <number>18</number>
+    </property>
+    <property name="rightMargin">
+     <number>24</number>
+    </property>
+    <property name="bottomMargin">
+     <number>20</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="HeaderBar">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>74</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>74</height>
+       </size>
+      </property>
+      <layout class="QHBoxLayout" name="header_row">
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <property name="leftMargin">
+        <number>22</number>
+       </property>
+       <property name="topMargin">
+        <number>10</number>
+       </property>
+       <property name="rightMargin">
+        <number>22</number>
+       </property>
+       <property name="bottomMargin">
+        <number>10</number>
+       </property>
+       <item>
+        <layout class="QVBoxLayout" name="title_col">
+         <property name="spacing">
+          <number>2</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="title_label">
+           <property name="styleSheet">
+            <string notr="true">color:#0F172A; font-size:20px; font-weight:bold;</string>
+           </property>
+           <property name="text">
+            <string>Bảng điều khiển Smart Home</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="clock_label">
+           <property name="styleSheet">
+            <string notr="true">color:#64748B; font-size:12px; font-weight:600;</string>
+           </property>
+           <property name="text">
+            <string>25/12/2026  •  12:00:00</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="header_spacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="summary_badge">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>36</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>36</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">background:#EFF6FF; color:#1D4ED8; font-size:12px; font-weight:bold; padding:0px 16px; border-radius:18px; border:1px solid #BFDBFE;</string>
+         </property>
+         <property name="text">
+          <string>Đang bật: 3 / 3 thiết bị</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="all_on_btn">
+         <property name="styleSheet">
+          <string notr="true">border-radius:10px; padding:8px 14px; font-size:12px; font-weight:bold; border:none; background:#0D9488; color:#FFFFFF;</string>
+         </property>
+         <property name="text">
+          <string>Bật tất cả</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="all_off_btn">
+         <property name="styleSheet">
+          <string notr="true">border-radius:10px; padding:8px 14px; font-size:12px; font-weight:bold; border:none; background:#EF4444; color:#FFFFFF;</string>
+         </property>
+         <property name="text">
+          <string>Tắt tất cả</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="cards_row" stretch="1,1,1">
+      <property name="spacing">
+       <number>18</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="lamp_card">
+        <layout class="QVBoxLayout" name="lamp_layout" stretch="0,1,0,0,0">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <property name="leftMargin">
+          <number>22</number>
+         </property>
+         <property name="topMargin">
+          <number>18</number>
+         </property>
+         <property name="rightMargin">
+          <number>22</number>
+         </property>
+         <property name="bottomMargin">
+          <number>20</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="lamp_top">
+           <item>
+            <widget class="QLabel" name="lamp_title">
+             <property name="text">
+              <string>Đèn thông minh</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="lamp_spacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="lamp_badge">
+             <property name="styleSheet">
+              <string notr="true">background:#DCFCE7; color:#15803D; font-weight:bold; font-size:11px; padding:5px 12px; border-radius:11px;</string>
+             </property>
+             <property name="text">
+              <string>● Sáng vàng</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="LampWidget" name="lamp_widget" native="true">
+           <property name="minimumSize">
+            <size>
+             <width>200</width>
+             <height>195</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="lamp_chips_row">
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="chip_off">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>26</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background:#F1F5F9; color:#64748B; font-size:11px; font-weight:600; border-radius:8px;</string>
+             </property>
+             <property name="text">
+              <string>Tắt</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="chip_white">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>26</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background:#F1F5F9; color:#64748B; font-size:11px; font-weight:600; border-radius:8px;</string>
+             </property>
+             <property name="text">
+              <string>Trắng</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="chip_yellow">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>26</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background:#D97706; color:#FFFFFF; font-size:11px; font-weight:bold; border-radius:8px;</string>
+             </property>
+             <property name="text">
+              <string>Vàng</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="chip_night">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>26</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background:#F1F5F9; color:#64748B; font-size:11px; font-weight:600; border-radius:8px;</string>
+             </property>
+             <property name="text">
+              <string>Ngủ</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="lamp_info">
+           <item>
+            <widget class="QLabel" name="lamp_sub">
+             <property name="text">
+              <string>Chế độ hiện tại</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="lamp_info_spacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="lamp_val">
+             <property name="text">
+              <string>Sáng vàng</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QPushButton" name="lamp_cycle_btn">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>44</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">border-radius:11px; font-size:13px; font-weight:bold; border:none; background-color:#D97706; color:#FFFFFF;</string>
+           </property>
+           <property name="text">
+            <string>Nhấn để chuyển Đèn ngủ  ↻</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="fan_card">
+        <layout class="QVBoxLayout" name="fan_layout" stretch="0,1,0,0,0,0">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <property name="leftMargin">
+          <number>22</number>
+         </property>
+         <property name="topMargin">
+          <number>18</number>
+         </property>
+         <property name="rightMargin">
+          <number>22</number>
+         </property>
+         <property name="bottomMargin">
+          <number>20</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="fan_top">
+           <item>
+            <widget class="QLabel" name="fan_title">
+             <property name="text">
+              <string>Quạt thông minh</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="fan_spacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="fan_badge">
+             <property name="styleSheet">
+              <string notr="true">background:#DCFCE7; color:#15803D; font-weight:bold; font-size:11px; padding:5px 12px; border-radius:11px;</string>
+             </property>
+             <property name="text">
+              <string>● Đang bật</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="FanWidget" name="fan_widget" native="true">
+           <property name="minimumSize">
+            <size>
+             <width>200</width>
+             <height>195</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="fan_info">
+           <item>
+            <widget class="QLabel" name="fan_sub">
+             <property name="text">
+              <string>Tốc độ gió</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="fan_info_spacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="fan_val">
+             <property name="text">
+              <string>Vừa</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="fan_speeds">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="speed_btn_1">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>34</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">border-radius:8px; font-size:12px; font-weight:bold; border:1px solid #CBD5E1; background-color:#FFFFFF; color:#334155;</string>
+             </property>
+             <property name="text">
+              <string>Mức 1</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="speed_btn_2">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>34</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">border-radius:8px; font-size:12px; font-weight:bold; border:none; background-color:#0EA5E9; color:#FFFFFF;</string>
+             </property>
+             <property name="text">
+              <string>Mức 2</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="speed_btn_3">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>34</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">border-radius:8px; font-size:12px; font-weight:bold; border:1px solid #CBD5E1; background-color:#FFFFFF; color:#334155;</string>
+             </property>
+             <property name="text">
+              <string>Mức 3</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="fan_smart_row">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="mist_btn">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>34</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">border-radius:8px; font-size:12px; font-weight:bold; border:none; background:#06B6D4; color:#FFFFFF;</string>
+             </property>
+             <property name="text">
+              <string>💧 Phun sương</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="swing_btn">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>34</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">border-radius:8px; font-size:12px; font-weight:bold; border:1px solid #CBD5E1; background:#F8FAFC; color:#475569;</string>
+             </property>
+             <property name="text">
+              <string>↔ Đảo gió</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="fan_btns">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="fan_off_btn">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>38</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">border-radius:10px; font-size:13px; font-weight:bold; border:1px solid #E2E8F0; background-color:#F8FAFC; color:#64748B;</string>
+             </property>
+             <property name="text">
+              <string>Tắt</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="fan_on_btn">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>38</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">border-radius:10px; font-size:13px; font-weight:bold; border:none; background-color:#0284C7; color:#FFFFFF;</string>
+             </property>
+             <property name="text">
+              <string>Bật</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="ac_card">
+        <layout class="QVBoxLayout" name="ac_layout" stretch="0,1,0,0,0">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <property name="leftMargin">
+          <number>22</number>
+         </property>
+         <property name="topMargin">
+          <number>18</number>
+         </property>
+         <property name="rightMargin">
+          <number>22</number>
+         </property>
+         <property name="bottomMargin">
+          <number>20</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="ac_top">
+           <item>
+            <widget class="QLabel" name="ac_title">
+             <property name="text">
+              <string>Máy lạnh 2 chiều</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="ac_spacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="ac_badge">
+             <property name="styleSheet">
+              <string notr="true">background:#E0F2FE; color:#0369A1; font-weight:bold; font-size:11px; padding:5px 12px; border-radius:11px;</string>
+             </property>
+             <property name="text">
+              <string>● Làm lạnh</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="AcWidget" name="ac_widget" native="true">
+           <property name="minimumSize">
+            <size>
+             <width>200</width>
+             <height>195</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="ac_mode_row">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="cool_btn">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>34</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">border-radius:8px; font-size:12px; font-weight:bold; border:none; background:#0EA5E9; color:#FFFFFF;</string>
+             </property>
+             <property name="text">
+              <string>❄ Làm lạnh</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="heat_btn">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>34</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">border-radius:8px; font-size:12px; font-weight:bold; border:1px solid #CBD5E1; background:#F8FAFC; color:#475569;</string>
+             </property>
+             <property name="text">
+              <string>🔥 Sưởi ấm</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="ac_temp_row">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="minus_btn">
+             <property name="text">
+              <string>−</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="ac_temp_label">
+             <property name="styleSheet">
+              <string notr="true">color:#0F172A; font-size:22px; font-weight:bold;</string>
+             </property>
+             <property name="text">
+              <string>24 °C</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="plus_btn">
+             <property name="text">
+              <string>+</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="ac_btns">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="ac_off_btn">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>38</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">border-radius:10px; font-size:13px; font-weight:bold; border:1px solid #E2E8F0; background-color:#F8FAFC; color:#64748B;</string>
+             </property>
+             <property name="text">
+              <string>Tắt</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="ac_on_btn">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>38</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">border-radius:10px; font-size:13px; font-weight:bold; border:none; background-color:#0284C7; color:#FFFFFF;</string>
+             </property>
+             <property name="text">
+              <string>Bật</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="bottom_row" stretch="2,3">
+      <property name="spacing">
+       <number>18</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="scenes_card">
+        <layout class="QVBoxLayout" name="scenes_layout">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <property name="leftMargin">
+          <number>20</number>
+         </property>
+         <property name="topMargin">
+          <number>16</number>
+         </property>
+         <property name="rightMargin">
+          <number>20</number>
+         </property>
+         <property name="bottomMargin">
+          <number>16</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="scenes_title">
+           <property name="text">
+            <string>Ngữ cảnh nhanh</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="scene_row_1">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="b_guest">
+             <property name="text">
+              <string>☀ Tiếp khách
+(Trắng • Quạt 2 • Lạnh 24°C)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="b_nap">
+             <property name="text">
+              <string>🌤 Nghỉ trưa
+(Tắt đèn • Quạt 1 • Phun sương)</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="scene_row_2">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="b_sleep">
+             <property name="text">
+              <string>🌙 Ban đêm
+(Đèn ngủ • Sưởi 25°C)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="b_away">
+             <property name="text">
+              <string>🚪 Rời nhà
+(Tắt toàn bộ thiết bị)</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="log_card">
+        <layout class="QVBoxLayout" name="log_layout" stretch="0,1">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>20</number>
+         </property>
+         <property name="topMargin">
+          <number>16</number>
+         </property>
+         <property name="rightMargin">
+          <number>20</number>
+         </property>
+         <property name="bottomMargin">
+          <number>16</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="log_top">
+           <item>
+            <widget class="QLabel" name="log_title">
+             <property name="text">
+              <string>Nhật ký điều khiển</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="log_spacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="clear_btn">
+             <property name="styleSheet">
+              <string notr="true">border:none; background:transparent; color:#64748B; font-size:12px; font-weight:bold;</string>
+             </property>
+             <property name="text">
+              <string>Xóa nhật ký</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QListWidget" name="log_list"/>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>LampWidget</class>
+   <extends>QWidget</extends>
+   <header>dieu_khien_xin</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>FanWidget</class>
+   <extends>QWidget</extends>
+   <header>dieu_khien_xin</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>AcWidget</class>
+   <extends>QWidget</extends>
+   <header>dieu_khien_xin</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
